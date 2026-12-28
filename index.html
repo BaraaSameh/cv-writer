@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Writer — منشئ السيرة الذاتية</title>
+<meta name="description" content="اكتب سيرتك الذاتية بالعربي أو الإنجليزي، اختار قالب وخط، ونزّل PDF نضيف يقراه الـ ATS.">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Cpath d='M18 16h20a8 8 0 0 1 8 8v24H26a8 8 0 0 1-8-8V16z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M25 27h14M25 35h14M25 43h8' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app/fonts/fonts.css">
+<link rel="stylesheet" href="app/css/cv.css">
+<link rel="stylesheet" href="app/css/app.css">
+</head>
+<body>
+
+<div class="app" id="app">
+  <header class="topbar no-print">
+    <a class="brand" href="./" aria-label="CV Writer">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#111827"/>
+        <path d="M18 16h20a8 8 0 0 1 8 8v24H26a8 8 0 0 1-8-8V16z" fill="none" stroke="#fff" stroke-width="4"/>
+        <path d="M25 27h14M25 35h14M25 43h8" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">CV Writer</span>
+        <span class="brand-tag" data-i18n="app.tagline"></span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <div class="seg" id="uiLangSeg" role="group" aria-label="UI language">
+        <button type="button" class="seg-btn" data-uilang="ar">عربي</button>
+        <button type="button" class="seg-btn" data-uilang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-switch no-print" id="mobileSwitch" role="tablist">
+    <button type="button" class="ms-btn is-on" data-pane="editor" data-i18n="paneEditor"></button>
+    <button type="button" class="ms-btn" data-pane="preview" data-i18n="panePreview"></button>
+  </div>
+
+  <main class="layout">
+    <section class="editor-panel no-print" id="editorPanel" aria-label="editor">
+      <div class="panel-head no-print">
+        <h2 class="panel-title" data-i18n="editorTitle"></h2>
+        <div class="panel-actions">
+          <button type="button" class="btn tiny" id="importBtn" data-i18n="importBtn"></button>
+          <button type="button" class="btn tiny ghost" id="exampleBtn" data-i18n="loadExample"></button>
+          <button type="button" class="btn tiny ghost" id="resetBtn" data-i18n="resetDoc"></button>
+        </div>
+      </div>
+      <div id="editorBody" class="editor-body"></div>
+    </section>
+
+    <section class="preview-panel" id="previewPanel" aria-label="preview">
+      <div class="design-bar no-print" id="designBar"></div>
+      <div class="preview-tabs no-print" role="tablist">
+        <button type="button" class="ptab is-on" data-view="preview" data-i18n="tabPreview"></button>
+        <button type="button" class="ptab" data-view="ats" data-i18n="tabAts"></button>
+        <button type="button" class="ptab" data-view="text" data-i18n="tabText"></button>
+        <span class="page-count" id="pageCount"></span>
+      </div>
+      <div class="preview-scroll" id="previewScroll">
+        <div class="cv-stage" id="cvStage">
+          <div class="cv-mount" id="cvMount"></div>
+        </div>
+      </div>
+      <div class="side-panel no-print" id="atsPanel" hidden></div>
+      <div class="side-panel no-print" id="textPanel" hidden></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-root no-print" id="modalRoot" hidden></div>
+
+<script type="module" src="app/js/app.js"></script>
+</body>
+</html>
