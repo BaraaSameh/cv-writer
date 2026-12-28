@@ -1,0 +1,269 @@
+/* ===========================================================
+   cv.css — the CV document itself + print rules.
+   ATS rules baked in:
+   - one column, no tables, no floats, no absolute positioning
+   - real text only, standard <h1>/<h2>/<p>/<ul><li> elements
+   - nothing meaningful inside icons or backgrounds
+   =========================================================== */
+
+/* ---------- font pairings (each stack carries a Latin + an Arabic face) ---------- */
+[data-font="inter"] {
+  --cv-font-head: "Inter", "Amiri", system-ui, sans-serif;
+  --cv-font-body: "Inter", "Amiri", system-ui, sans-serif;
+}
+[data-font="serif"] {
+  --cv-font-head: "Source Serif 4", "Amiri", Georgia, serif;
+  --cv-font-body: "Source Serif 4", "Amiri", Georgia, serif;
+}
+[data-font="plex"] {
+  --cv-font-head: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --cv-font-body: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+[data-font="cairo"] {
+  --cv-font-head: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --cv-font-body: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+/* ---------- the page ---------- */
+.cv-page {
+  --cv-accent: #1f2937;
+  --cv-base: 10.5pt;
+  --cv-lh: 1.4;
+  --cv-scale: 1;
+  --cv-sec-gap: 13px;
+  --cv-item-gap: 9px;
+
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 15mm 16mm;
+  background: #fff;
+  color: #111827;
+  font-family: var(--cv-font-body);
+  font-size: calc(var(--cv-base) * var(--cv-scale));
+  line-height: var(--cv-lh);
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+  font-kerning: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.cv-page * { box-sizing: border-box; }
+
+/* density */
+.cv-page[data-density="cozy"] { --cv-lh: 1.52; --cv-sec-gap: 17px; --cv-item-gap: 11px; }
+.cv-page[data-density="tight"] { --cv-base: 9.6pt; --cv-lh: 1.3; --cv-sec-gap: 9px; --cv-item-gap: 6px; }
+
+/* ---------- header ---------- */
+.cv-head { margin-bottom: calc(var(--cv-sec-gap) * 0.9); }
+.cv-name {
+  font-family: var(--cv-font-head);
+  font-size: 1.95em;
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0;
+  color: var(--cv-accent);
+  letter-spacing: 0;
+}
+.cv-headline {
+  font-size: 1em;
+  font-weight: 600;
+  margin: 3px 0 0;
+  color: #374151;
+}
+.cv-contact {
+  margin: 6px 0 0;
+  font-size: 0.9em;
+  color: #374151;
+}
+.cv-contact .cv-c {
+  display: inline;
+  white-space: nowrap;
+}
+.cv-contact .cv-sep { padding: 0 5px; color: #9ca3af; }
+
+/* ---------- sections ---------- */
+.cv-sec { margin: 0 0 var(--cv-sec-gap); }
+.cv-sec-title {
+  font-family: var(--cv-font-head);
+  font-size: 0.95em;
+  font-weight: 700;
+  margin: 0 0 5px;
+  color: var(--cv-accent);
+  letter-spacing: 0;
+}
+.cv-sec-body > *:last-child { margin-bottom: 0; }
+.cv-text { margin: 0; }
+
+.cv-item { margin: 0 0 var(--cv-item-gap); }
+.cv-item:last-child { margin-bottom: 0; }
+.cv-item-head { margin: 0; }
+.cv-role { font-weight: 700; }
+.cv-org { font-weight: 400; }
+.cv-dash { color: #6b7280; }
+.cv-item-meta {
+  font-size: 0.88em;
+  color: #4b5563;
+  margin: 1px 0 0;
+}
+.cv-item-meta .cv-sep { padding: 0 4px; color: #9ca3af; }
+
+.cv-bullets {
+  margin: 4px 0 0;
+  padding-inline-start: 0;
+  list-style: none;
+}
+.cv-bullets li {
+  margin: 0 0 2px;
+  padding-inline-start: 1.05em;
+  text-indent: -1.05em;
+}
+.cv-bullets li:last-child { margin-bottom: 0; }
+.cv-bullet-mark { padding-inline-end: 0.45em; }
+
+/* skills rows */
+.cv-skill-row { margin: 0 0 3px; }
+.cv-skill-label { font-weight: 700; }
+
+/* ---------- templates: classic ---------- */
+.cv-page[data-template="classic"] .cv-name { text-align: center; }
+.cv-page[data-template="classic"] .cv-headline { text-align: center; }
+.cv-page[data-template="classic"] .cv-contact { text-align: center; }
+.cv-page[data-template="classic"] .cv-sec-title {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.86em;
+  border-bottom: 1.2px solid var(--cv-accent);
+  padding-bottom: 2px;
+  margin-bottom: 6px;
+}
+.cv-page[data-template="classic"][dir="rtl"] .cv-sec-title { letter-spacing: 0; }
+
+/* ---------- modern ---------- */
+.cv-page[data-template="modern"] .cv-name { font-size: 2.25em; }
+.cv-page[data-template="modern"] .cv-headline { color: var(--cv-accent); }
+.cv-page[data-template="modern"] .cv-contact {
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 5px 0;
+  margin-top: 8px;
+}
+.cv-page[data-template="modern"] .cv-sec-title {
+  font-size: 1em;
+  padding-inline-start: 7px;
+  border-inline-start: 3.5px solid var(--cv-accent);
+  line-height: 1.2;
+}
+
+/* ---------- compact ---------- */
+.cv-page[data-template="compact"] { --cv-lh: 1.3; --cv-sec-gap: 10px; --cv-item-gap: 6px; }
+.cv-page[data-template="compact"] .cv-name { font-size: 1.65em; }
+.cv-page[data-template="compact"] .cv-head { margin-bottom: 9px; }
+.cv-page[data-template="compact"] .cv-sec-title {
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 3px;
+}
+.cv-page[data-template="compact"][dir="rtl"] .cv-sec-title { letter-spacing: 0; }
+.cv-page[data-template="compact"] .cv-bullets { margin-top: 2px; padding-inline-start: 1em; }
+.cv-page[data-template="compact"] .cv-bullets li { margin-bottom: 0; }
+
+/* ---------- elegant ---------- */
+.cv-page[data-template="elegant"] { --cv-lh: 1.5; }
+.cv-page[data-template="elegant"] .cv-name {
+  text-align: center;
+  font-weight: 600;
+  font-size: 2.05em;
+  letter-spacing: 0.14em;
+}
+.cv-page[data-template="elegant"][dir="rtl"] .cv-name { letter-spacing: 0; }
+.cv-page[data-template="elegant"] .cv-headline { text-align: center; font-weight: 400; letter-spacing: 0.02em; }
+.cv-page[data-template="elegant"][dir="rtl"] .cv-headline { letter-spacing: 0; }
+.cv-page[data-template="elegant"] .cv-contact { text-align: center; }
+.cv-page[data-template="elegant"] .cv-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #d1d5db;
+}
+.cv-page[data-template="elegant"] .cv-sec-title {
+  font-weight: 600;
+  font-size: 0.82em;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  padding-top: 4px;
+  border-top: 1px solid #d1d5db;
+  padding-bottom: 3px;
+  margin-bottom: 6px;
+}
+.cv-page[data-template="elegant"][dir="rtl"] .cv-sec-title { letter-spacing: 0; }
+
+/* ---------- links ---------- */
+.cv-page a { color: inherit; text-decoration: none; }
+
+/* ===========================================================
+   PRINT — this is the PDF the user saves.
+   =========================================================== */
+@page {
+  size: A4;
+  margin: 15mm 16mm;
+}
+
+@media print {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .no-print { display: none !important; }
+  .editor-panel, .mobile-switch, .topbar, .design-bar, .preview-tabs, .side-panel { display: none !important; }
+
+  .app { display: block !important; height: auto !important; }
+  .layout {
+    display: block !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    grid-template-columns: none !important;
+  }
+  .preview-panel,
+  .preview-scroll,
+  .cv-stage,
+  .cv-mount {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    transform: none !important;
+    zoom: 1 !important;
+  }
+
+  .cv-page {
+    width: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    zoom: 1 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .cv-sec { break-inside: auto; }
+  .cv-item { break-inside: avoid; }
+  .cv-sec-title { break-after: avoid; page-break-after: avoid; }
+  .cv-bullets li { break-inside: avoid; }
+
+  a { color: #000 !important; text-decoration: none !important; }
+}
